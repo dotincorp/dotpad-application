@@ -4,7 +4,7 @@
   "product": {
     "version": "0.0.2",
     "minimumOs": "macOS 14.0 이상 (Apple Silicon · Intel)",
-    "downloadUrl": "https://github.com/dotincorp/dotpad-application/raw/main/dot-canvas/macos/download/dot-apps-0.0.2-beta.dmg",
+    "downloadUrl": "https://github.com/dotincorp/dotpad-application/raw/main/dot-apps/macos/download/dot-apps-0.0.2-beta.dmg",
     "fileSize": "40 MB"
   },
   "releases": [

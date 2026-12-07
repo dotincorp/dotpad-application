@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dot Middleware for macOS — Download</title>
-<meta name="description" content="Dot Middleware for macOS is a connector app that prints tactile graphics from web pages and apps to a DotPad connected via Bluetooth.">
+<title>Dot Apps for macOS — Download</title>
+<meta name="description" content="Dot Apps for macOS is a desktop app for creating tactile graphics and Braille content for DotPad, without an internet connection.">
 <meta name="color-scheme" content="light dark">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Dot Middleware for macOS">
-<meta property="og:description" content="Print tactile graphics from web pages and apps to DotPad over Bluetooth.">
-<meta property="og:url" content="https://dotincorp.github.io/dotpad-application/dot-middleware/macos/">
-<meta property="og:image" content="https://dotincorp.github.io/dotpad-application/dot-middleware/macos/images/middleware.png">
-<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Dot Apps for macOS">
+<meta property="og:description" content="Create tactile graphics and Braille content for DotPad — offline.">
+<meta property="og:url" content="https://dotincorp.github.io/dotpad-application/dot-apps/macos/">
+<meta property="og:image" content="https://dotincorp.github.io/dotpad-application/dot-apps/macos/images/app-icon.png">
+<meta name="twitter:card" content="summary">
 <link rel="icon" type="image/png" href="images/app-icon.png">
 <link rel="apple-touch-icon" href="images/app-icon.png">
 <style>
@@ -21,7 +21,7 @@
     --fg: #1d1d1f;
     --fg-muted: #555559;
     --border: #d2d2d7;
-    --accent: #6a4fb3;
+    --accent: #e8471c;
     --btn-bg: #000000;
     --btn-fg: #ffffff;
     --focus: #0b63ce;
@@ -35,7 +35,7 @@
       --fg: #f5f5f7;
       --fg-muted: #b4b4ba;
       --border: #3a3a3f;
-      --accent: #b49cff;
+      --accent: #ff7a52;
       --btn-bg: #ffffff;
       --btn-fg: #000000;
       --focus: #6fb1ff;
@@ -57,7 +57,6 @@
     background: var(--btn-bg); color: var(--btn-fg); border-radius: 8px; z-index: 10;
   }
   .skip:focus { top: 12px; }
-  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
   /* Header */
   header { border-bottom: 1px solid var(--border); }
@@ -71,7 +70,7 @@
   .hero { text-align: center; padding: 72px 0 56px; }
   .hero img { width: 112px; height: 112px; }
   h1 { font-size: clamp(32px, 6vw, 52px); line-height: 1.15; margin: 16px 0 12px; letter-spacing: -0.02em; }
-  .lead { font-size: clamp(18px, 2.4vw, 21px); color: var(--fg-muted); max-width: 680px; margin: 0 auto 32px; }
+  .lead { font-size: clamp(18px, 2.4vw, 21px); color: var(--fg-muted); max-width: 640px; margin: 0 auto 32px; }
   .btn {
     display: inline-flex; align-items: center; gap: 10px;
     padding: 14px 28px; border-radius: 999px;
@@ -96,17 +95,18 @@
 
   .screens { list-style: none; padding: 0; margin: 0; }
   .screens li { display: grid; grid-template-columns: 3fr 2fr; gap: 32px; align-items: center; margin-bottom: 48px; }
-  .screens li:last-child { margin-bottom: 0; }
-  .screens li.text-only { grid-template-columns: 1fr; }
   .screens li:nth-child(even) img { order: 2; }
   .screens img { width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--border); }
   .screens p { margin: 0; color: var(--fg-muted); }
+  .placeholder { color: var(--fg-muted); margin: 0; }
 
+  ol.steps { padding-left: 1.4em; margin: 0; }
+  ol.steps li { margin-bottom: 8px; }
   code { font: 15px ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--bg-soft); padding: 2px 6px; border-radius: 6px; }
 
   table { border-collapse: collapse; width: 100%; max-width: 640px; }
   th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--border); }
-  th { width: 34%; font-weight: 600; }
+  th { width: 30%; font-weight: 600; }
 
   .release { margin-bottom: 24px; }
   .release h3 { display: flex; gap: 12px; align-items: baseline; }
@@ -138,25 +138,25 @@
 <header>
   <div class="wrap bar">
     <img src="images/app-icon.png" alt="" width="32" height="32">
-    <span class="name">Dot Middleware for macOS</span>
-    <a class="gh" href="https://github.com/dotincorp/dotpad-application/tree/main/dot-middleware/macos">GitHub</a>
+    <span class="name">Dot Apps for macOS</span>
+    <a class="gh" href="https://github.com/dotincorp/dotpad-application/tree/main/dot-apps/macos">GitHub</a>
   </div>
 </header>
 
 <main id="main">
   <div class="wrap hero">
-    <img src="images/app-icon.png" alt="Dot Middleware app icon" width="112" height="112">
-    <h1>Dot Middleware for macOS</h1>
-    <p class="lead">A connector app that prints tactile graphics from web pages and apps to a DotPad connected via Bluetooth. You need it to print to DotPad from services such as Dot Canvas Web.</p>
+    <img src="images/app-icon.png" alt="Dot Apps app icon" width="112" height="112">
+    <h1>Dot Apps for macOS</h1>
+    <p class="lead">A desktop app for creating tactile graphics and Braille content for DotPad — without an internet connection.</p>
 
-    <a class="btn js-dl" href="https://github.com/dotincorp/dotpad-application/raw/main/dot-middleware/macos/download/dot-middleware-0.0.2-beta.dmg"
-       aria-label="Download Dot Middleware for macOS, v0.0.2-beta, DMG, 40 MB">
+    <a class="btn js-dl" href="https://github.com/dotincorp/dotpad-application/raw/main/dot-apps/macos/download/dot-apps-0.0.2-beta.dmg"
+       aria-label="Download Dot Apps for macOS, DMG">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a1 1 0 0 1 1 1v9.59l3.3-3.3a1 1 0 1 1 1.4 1.42l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.42l3.3 3.3V4a1 1 0 0 1 1-1zM5 19a1 1 0 0 0 0 2h14a1 1 0 1 0 0-2H5z"/></svg>
       Download for macOS
     </a>
     <p class="meta" id="meta" hidden></p>
-    <p class="notice" id="notice" hidden>Dot Middleware for macOS runs on Mac only. You can download the file here and open it on a Mac.</p>
-    <p class="appname">After installation, the app appears as <strong>DotPadConnect</strong> in your Applications folder. The app window is titled “Dot Middleware”.</p>
+    <p class="notice" id="notice" hidden>Dot Apps for macOS runs on Mac only. You can download the file here and open it on a Mac.</p>
+    <p class="appname">After installation, the app appears as <strong lang="ko">닷앱스</strong> (DotApps) in your Applications folder.</p>
   </div>
 
   <section aria-labelledby="h-features">
@@ -164,83 +164,76 @@
       <h2 id="h-features">Key Features</h2>
       <ul class="features">
         <li>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
-          <h3>Find and add DotPads</h3>
-          <p>Scan for nearby DotPads over Bluetooth, with signal strength shown for each device.</p>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 2l20 20M8.5 16.4a5 5 0 0 1 7 0M5 12.9a10 10 0 0 1 5.2-2.8M19 12.9a10 10 0 0 0-2.1-1.6M2 8.8a15 15 0 0 1 4.2-2.6M22 8.8A15 15 0 0 0 10.7 5M12 20h.01"/></svg>
+          <h3>Works offline</h3>
+          <p>Create and edit content without an internet connection.</p>
         </li>
         <li>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10-5 5V2l5 5L7 17"/></svg>
-          <h3>Manage multiple devices</h3>
-          <p>Connect, disconnect, or remove all added DotPads at once.</p>
-        </li>
-        <li>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg>
-          <h3>Local print API</h3>
-          <p>Web pages and apps send 300-cell tactile graphics to <code>127.0.0.1:8291</code>, and the app prints them on DotPad.</p>
+          <h3>Connect DotPad</h3>
+          <p>Connect DotPad via USB or Bluetooth.</p>
         </li>
         <li>
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="6" r="1.5"/><circle cx="7" cy="12" r="1.5"/><circle cx="7" cy="18" r="1.5"/><circle cx="17" cy="6" r="1.5"/><circle cx="17" cy="12" r="1.5"/><circle cx="17" cy="18" r="1.5"/></svg>
-          <h3>Works with Dot Canvas Web</h3>
-          <p>Runs in the background so services such as Dot Canvas Web can print to DotPad.</p>
+          <h3>Tactile + Braille output</h3>
+          <p>Tactile image data for 300 cells and Braille data for 20 cells on DotPad.</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>
+          <h3>Drawing tools</h3>
+          <p>Draw freely or use pre-made shapes to build tactile images.</p>
         </li>
       </ul>
     </div>
   </section>
 
-  <section aria-labelledby="h-use">
+  <section aria-labelledby="h-screens">
     <div class="wrap">
-      <h2 id="h-use">How to Use</h2>
-      <!-- Keep step text and alt text the same as README.md. Order alternates left/right automatically. -->
+      <h2 id="h-screens">Main Screens</h2>
+      <p class="placeholder">Screenshots are being prepared and will be added here.</p>
+      <!-- Use the same alt text as README.md. Order alternates left/right automatically.
       <ol class="screens">
-        <li class="text-only">
-          <div>
-            <h3>1. Launch the app</h3>
-            <p>Open <strong>DotPadConnect</strong> from the Applications folder. Keep it running while you print to DotPad.</p>
-          </div>
-        </li>
         <li>
-          <img src="images/middleware.png" width="600" height="353" alt="The Dot Middleware tab of the DotApps window, showing the Manage Devices page with an empty device list and the Disconnect all, Connect all, and Register Device buttons.">
+          <img src="images/01-home.png" width="720" alt="Describe what the screen shows in a full sentence.">
           <div>
-            <h3>2. Add Dot Pad</h3>
-            <p>Turn on your DotPad, click <strong>Add Dot Pad</strong>, and click <strong>Add</strong> next to your device. Devices are listed with their signal strength (RSSI); a value closer to 0 means a stronger signal.</p>
-          </div>
-        </li>
-        <li class="text-only">
-          <div>
-            <h3>3. Connect</h3>
-            <p>Click <strong>Connect all</strong> to connect the added DotPads. Use <strong>Disconnect all</strong> to disconnect them and <strong>Delete all</strong> to remove them from the list.</p>
-          </div>
-        </li>
-        <li>
-          <img src="images/dotpad.jpg" width="600" height="347" alt="A DotPad displaying a tactile graphic printed through Dot Middleware.">
-          <div>
-            <h3>4. Print</h3>
-            <p>Print from a service such as Dot Canvas Web. The tactile graphic appears on the connected DotPad.</p>
+            <h3>1. Screen name</h3>
+            <p>Short description of the screen (1–3 lines).</p>
           </div>
         </li>
       </ol>
+      -->
     </div>
   </section>
 
-  <section aria-labelledby="h-req">
+  <section aria-labelledby="h-install">
     <div class="wrap grid2">
+      <div>
+        <h2 id="h-install">Installation</h2>
+        <ol class="steps">
+          <li>Open the downloaded <code>.dmg</code> file.</li>
+          <li>Drag the app (<span lang="ko">닷앱스</span>) into the <strong>Applications</strong> folder.</li>
+          <li>Launch the app from <strong>Applications</strong>.</li>
+          <li>Connect your DotPad via USB or Bluetooth.</li>
+        </ol>
+      </div>
       <div>
         <h2 id="h-req">System Requirements</h2>
         <table aria-labelledby="h-req">
           <tbody>
-            <tr><th scope="row">OS</th><td>macOS 10.14 (Mojave) or later</td></tr>
+            <tr><th scope="row">OS</th><td>macOS 14.0 (Sonoma) or later</td></tr>
             <tr><th scope="row">CPU</th><td>Apple Silicon or Intel (Universal)</td></tr>
-            <tr><th scope="row">Connection</th><td>Bluetooth</td></tr>
             <tr><th scope="row">Device</th><td>DotPad</td></tr>
-            <tr><th scope="row">Network</th><td>Local port 8291 must be available</td></tr>
           </tbody>
         </table>
       </div>
-      <div>
-        <h2 id="h-notes">Release Notes</h2>
-        <div id="notes">
-          <p><a href="https://github.com/dotincorp/dotpad-application/blob/main/dot-middleware/macos/releases.json">View release notes on GitHub</a></p>
-        </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-notes">
+    <div class="wrap">
+      <h2 id="h-notes">Release Notes</h2>
+      <div id="notes">
+        <p><a href="https://github.com/dotincorp/dotpad-application/blob/main/dot-apps/macos/releases.json">View release notes on GitHub</a></p>
       </div>
     </div>
   </section>
@@ -248,13 +241,13 @@
 
 <footer>
   <div class="wrap">
-    <a class="btn js-dl" href="https://github.com/dotincorp/dotpad-application/raw/main/dot-middleware/macos/download/dot-middleware-0.0.2-beta.dmg"
-       aria-label="Download Dot Middleware for macOS, v0.0.2-beta, DMG, 40 MB">
+    <a class="btn js-dl" href="https://github.com/dotincorp/dotpad-application/raw/main/dot-apps/macos/download/dot-apps-0.0.2-beta.dmg"
+       aria-label="Download Dot Apps for macOS, DMG">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a1 1 0 0 1 1 1v9.59l3.3-3.3a1 1 0 1 1 1.4 1.42l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.42l3.3 3.3V4a1 1 0 0 1 1-1zM5 19a1 1 0 0 0 0 2h14a1 1 0 1 0 0-2H5z"/></svg>
       Download for macOS
     </a>
     <p>© Dot Incorporation</p>
-    <p><a href="https://www.dotincorp.com">dotincorp.com</a> · <a href="https://github.com/dotincorp/dotpad-application/issues">Contact / Issues</a> · <a href="../../dot-canvas/macos/">Dot Canvas for macOS</a></p>
+    <p><a href="https://www.dotincorp.com">dotincorp.com</a> · <a href="https://github.com/dotincorp/dotpad-application/issues">Contact / Issues</a></p>
   </div>
 </footer>
 
@@ -262,7 +255,7 @@
 (function () {
   // Version, size, URL and release notes come from releases.json so this page always matches README.
   // If loading fails, the default href still downloads the file; only the version text stays hidden.
-  var SRC = 'https://raw.githubusercontent.com/dotincorp/dotpad-application/main/dot-middleware/macos/releases.json';
+  var SRC = 'https://raw.githubusercontent.com/dotincorp/dotpad-application/main/dot-apps/macos/releases.json';
 
   var isMac = /Mac/i.test((navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '')
            && !/iPhone|iPad|iPod/i.test(navigator.userAgent) && !(navigator.maxTouchPoints > 1);
@@ -283,14 +276,14 @@
       if (!p.version || !p.downloadUrl) return;
 
       var v = vlabel(p.version);
-      var label = 'Download Dot Middleware for macOS, ' + v + ', DMG' + (p.fileSize ? ', ' + p.fileSize : '');
+      var label = 'Download Dot Apps for macOS, ' + v + ', DMG' + (p.fileSize ? ', ' + p.fileSize : '');
       document.querySelectorAll('.js-dl').forEach(function (a) {
         a.href = p.downloadUrl;
         a.setAttribute('aria-label', label);
       });
 
       var meta = document.getElementById('meta');
-      meta.textContent = [v, 'DMG' + (p.fileSize ? ' ' + p.fileSize : ''), 'macOS 10.14+', 'Apple Silicon / Intel'].join(' · ');
+      meta.textContent = [v, 'DMG' + (p.fileSize ? ' ' + p.fileSize : ''), 'macOS 14+', 'Apple Silicon / Intel'].join(' · ');
       meta.hidden = false;
 
       var rel = (data.releases || []).filter(function (r) { return r.version; });

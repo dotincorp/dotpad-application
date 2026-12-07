@@ -8,10 +8,8 @@ on:
   push:
     branches: [main]
     paths:
-      - 'dot-canvas/macos/index.html'
-      - 'dot-canvas/macos/images/**'
-      - 'dot-middleware/macos/index.html'
-      - 'dot-middleware/macos/images/**'
+      - 'dot-apps/macos/index.html'
+      - 'dot-apps/macos/images/**'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
 
@@ -35,7 +33,7 @@ jobs:
 
       - name: Build site
         run: |
-          for p in dot-canvas/macos dot-middleware/macos; do
+          for p in dot-apps/macos; do
             mkdir -p "_site/$p"
             cp "$p/index.html" "_site/$p/"
             cp -r "$p/images" "_site/$p/"
