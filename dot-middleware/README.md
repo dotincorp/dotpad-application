@@ -1,7 +1,7 @@
-# Dot Middleware
+# Dot Middleware User
 
 ## directory
 ```
-├── Dot Middleware Kiosk
-└── Dot Middleware User
+├── MacBook
+└── Windows
 ```
