@@ -2,20 +2,21 @@
   "schemaVersion": 1,
   "platform": "macos",
   "product": {
-    "version": "",
-    "minimumOs": "",
-    "downloadUrl": ""
+    "version": "0.0.2",
+    "minimumOs": "macOS 14.0 이상 (Apple Silicon · Intel)",
+    "downloadUrl": "https://github.com/dotincorp/dotpad-application/raw/main/dot-canvas/macos/download/DotApps-0.0.2-macOS.dmg",
+    "fileSize": "40 MB"
   },
   "releases": [
     {
-      "version": "",
-      "date": "",
+      "version": "0.0.2",
+      "date": "2026-12-07",
       "details": [
         {
-          "type": "COMING_SOON",
+          "type": "NEW",
           "text": {
-            "en": "Coming soon",
-            "ko": "준비 예정"
+            "en": "First release",
+            "ko": "첫 배포"
           }
         }
       ]

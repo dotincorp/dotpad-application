@@ -1,0 +1,44 @@
+name: Deploy Dot Canvas macOS page
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'dot-canvas/macos/index.html'
+      - 'dot-canvas/macos/images/**'
+      - '.github/workflows/pages-dot-canvas-macos.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build site
+        run: |
+          mkdir -p _site/dot-canvas/macos
+          cp dot-canvas/macos/index.html _site/dot-canvas/macos/
+          cp -r dot-canvas/macos/images _site/dot-canvas/macos/
+          touch _site/.nojekyll
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - id: deployment
+        uses: actions/deploy-pages@v4

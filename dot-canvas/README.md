@@ -11,6 +11,11 @@
 │   ├── images
 │   └── releases.json
 ├── macos
+│   ├── README.md
+│   ├── download
+│   │   └── DotApps-x.x.x-macOS.dmg
+│   ├── index.html
+│   ├── images
 │   └── releases.json
 ├── web
 │   ├── README.md
@@ -25,7 +30,7 @@
 |----------|-------------|-------|---------------|
 | Android | Dot Canvas mobile app (Android) | [README](android/README.md) | [releases.json](android/releases.json) |
 | iOS | Dot Canvas mobile app (iOS) | [README](ios/README.md) | [releases.json](ios/releases.json) |
-| macOS | Dot Canvas desktop app (macOS) | - | [releases.json](macos/releases.json) |
+| macOS | Dot Canvas desktop app (macOS) | [README](macos/README.md) | [releases.json](macos/releases.json) |
 | Web | Dot Canvas Web for PC | [README](web/README.md) | [releases.json](web/releases.json) |
 | Windows | Dot Canvas desktop app (Windows) | - | [releases.json](windows/releases.json) |
 
@@ -48,4 +53,5 @@
 Screenshots and usage guides for each platform are in that platform's README:
 - [Android](android/README.md)
 - [iOS](ios/README.md)
+- [macOS](macos/README.md)
 - [Web](web/README.md)

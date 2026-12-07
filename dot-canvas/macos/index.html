@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dot Canvas for macOS — Download</title>
+<meta name="description" content="Dot Canvas for macOS is a desktop app for creating tactile graphics and Braille content for DotPad, without an internet connection.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Dot Canvas for macOS">
+<meta property="og:description" content="Create tactile graphics and Braille content for DotPad — offline.">
+<meta property="og:url" content="https://dotincorp.github.io/dotpad-application/dot-canvas/macos/">
+<meta property="og:image" content="https://dotincorp.github.io/dotpad-application/dot-canvas/macos/images/app-icon.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/png" href="images/app-icon.png">
+<link rel="apple-touch-icon" href="images/app-icon.png">
+<style>
+  :root {
+    --bg: #ffffff;
+    --bg-soft: #f5f5f7;
+    --fg: #1d1d1f;
+    --fg-muted: #555559;
+    --border: #d2d2d7;
+    --accent: #e8471c;
+    --btn-bg: #000000;
+    --btn-fg: #ffffff;
+    --focus: #0b63ce;
+    --radius: 14px;
+    --max: 1040px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #111113;
+      --bg-soft: #1c1c1f;
+      --fg: #f5f5f7;
+      --fg-muted: #b4b4ba;
+      --border: #3a3a3f;
+      --accent: #ff7a52;
+      --btn-bg: #ffffff;
+      --btn-fg: #000000;
+      --focus: #6fb1ff;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", Roboto, sans-serif;
+  }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 6px; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+  .skip {
+    position: absolute; left: 12px; top: -48px; padding: 8px 14px;
+    background: var(--btn-bg); color: var(--btn-fg); border-radius: 8px; z-index: 10;
+  }
+  .skip:focus { top: 12px; }
+
+  /* Header */
+  header { border-bottom: 1px solid var(--border); }
+  .bar { display: flex; align-items: center; gap: 12px; height: 60px; }
+  .bar img { width: 32px; height: 32px; }
+  .bar .name { font-weight: 600; }
+  .bar .gh { margin-left: auto; font-size: 15px; color: var(--fg-muted); text-decoration: none; }
+  .bar .gh:hover { color: var(--fg); text-decoration: underline; }
+
+  /* Hero */
+  .hero { text-align: center; padding: 72px 0 56px; }
+  .hero img { width: 112px; height: 112px; }
+  h1 { font-size: clamp(32px, 6vw, 52px); line-height: 1.15; margin: 16px 0 12px; letter-spacing: -0.02em; }
+  .lead { font-size: clamp(18px, 2.4vw, 21px); color: var(--fg-muted); max-width: 640px; margin: 0 auto 32px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 14px 28px; border-radius: 999px;
+    background: var(--btn-bg); color: var(--btn-fg);
+    font-size: 18px; font-weight: 600; text-decoration: none;
+  }
+  .btn:hover { opacity: .85; }
+  .btn svg { width: 20px; height: 20px; fill: currentColor; }
+  .meta { margin: 14px 0 0; font-size: 15px; color: var(--fg-muted); }
+  .notice { margin: 8px 0 0; font-size: 15px; color: var(--fg-muted); }
+  .appname { margin: 20px auto 0; font-size: 15px; color: var(--fg-muted); }
+
+  /* Sections */
+  section { padding: 56px 0; border-top: 1px solid var(--border); }
+  h2 { font-size: 28px; margin: 0 0 28px; letter-spacing: -0.01em; }
+  h3 { font-size: 19px; margin: 0 0 6px; }
+
+  .features { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; list-style: none; padding: 0; margin: 0; }
+  .features li { background: var(--bg-soft); border-radius: var(--radius); padding: 24px; }
+  .features svg { width: 32px; height: 32px; stroke: var(--accent); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; margin-bottom: 10px; }
+  .features p { margin: 0; color: var(--fg-muted); }
+
+  .screens { list-style: none; padding: 0; margin: 0; }
+  .screens li { display: grid; grid-template-columns: 3fr 2fr; gap: 32px; align-items: center; margin-bottom: 48px; }
+  .screens li:nth-child(even) img { order: 2; }
+  .screens img { width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--border); }
+  .screens p { margin: 0; color: var(--fg-muted); }
+  .placeholder { color: var(--fg-muted); margin: 0; }
+
+  ol.steps { padding-left: 1.4em; margin: 0; }
+  ol.steps li { margin-bottom: 8px; }
+  code { font: 15px ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--bg-soft); padding: 2px 6px; border-radius: 6px; }
+
+  table { border-collapse: collapse; width: 100%; max-width: 640px; }
+  th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--border); }
+  th { width: 30%; font-weight: 600; }
+
+  .release { margin-bottom: 24px; }
+  .release h3 { display: flex; gap: 12px; align-items: baseline; }
+  .release time { font-size: 15px; font-weight: 400; color: var(--fg-muted); }
+  .release ul { margin: 6px 0 0; padding-left: 1.2em; }
+  .tag { display: inline-block; font-size: 12px; font-weight: 700; padding: 1px 8px; border-radius: 6px; border: 1px solid var(--border); margin-right: 8px; }
+
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+
+  /* Footer */
+  footer { border-top: 1px solid var(--border); padding: 48px 0; text-align: center; color: var(--fg-muted); font-size: 15px; }
+  footer .btn { margin-bottom: 24px; }
+  footer p { margin: 6px 0; }
+
+  @media (max-width: 720px) {
+    .features, .grid2 { grid-template-columns: 1fr; }
+    .screens li { grid-template-columns: 1fr; gap: 16px; }
+    .screens li:nth-child(even) img { order: 0; }
+    .hero { padding: 48px 0 40px; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header>
+  <div class="wrap bar">
+    <img src="images/app-icon.png" alt="" width="32" height="32">
+    <span class="name">Dot Canvas for macOS</span>
+    <a class="gh" href="https://github.com/dotincorp/dotpad-application/tree/main/dot-canvas/macos">GitHub</a>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap hero">
+    <img src="images/app-icon.png" alt="Dot Canvas app icon" width="112" height="112">
+    <h1>Dot Canvas for macOS</h1>
+    <p class="lead">A desktop app for creating tactile graphics and Braille content for DotPad — without an internet connection.</p>
+
+    <a class="btn js-dl" href="https://github.com/dotincorp/dotpad-application/raw/main/dot-canvas/macos/download/DotApps-0.0.2-macOS.dmg"
+       aria-label="Download Dot Canvas for macOS, DMG">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a1 1 0 0 1 1 1v9.59l3.3-3.3a1 1 0 1 1 1.4 1.42l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.42l3.3 3.3V4a1 1 0 0 1 1-1zM5 19a1 1 0 0 0 0 2h14a1 1 0 1 0 0-2H5z"/></svg>
+      Download for macOS
+    </a>
+    <p class="meta" id="meta" hidden></p>
+    <p class="notice" id="notice" hidden>Dot Canvas for macOS runs on Mac only. You can download the file here and open it on a Mac.</p>
+    <p class="appname">After installation, the app appears as <strong lang="ko">닷앱스</strong> (DotApps) in your Applications folder.</p>
+  </div>
+
+  <section aria-labelledby="h-features">
+    <div class="wrap">
+      <h2 id="h-features">Key Features</h2>
+      <ul class="features">
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 2l20 20M8.5 16.4a5 5 0 0 1 7 0M5 12.9a10 10 0 0 1 5.2-2.8M19 12.9a10 10 0 0 0-2.1-1.6M2 8.8a15 15 0 0 1 4.2-2.6M22 8.8A15 15 0 0 0 10.7 5M12 20h.01"/></svg>
+          <h3>Works offline</h3>
+          <p>Create and edit content without an internet connection.</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10-5 5V2l5 5L7 17"/></svg>
+          <h3>Connect DotPad</h3>
+          <p>Connect DotPad via USB or Bluetooth.</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="6" r="1.5"/><circle cx="7" cy="12" r="1.5"/><circle cx="7" cy="18" r="1.5"/><circle cx="17" cy="6" r="1.5"/><circle cx="17" cy="12" r="1.5"/><circle cx="17" cy="18" r="1.5"/></svg>
+          <h3>Tactile + Braille output</h3>
+          <p>Tactile image data for 300 cells and Braille data for 20 cells on DotPad.</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>
+          <h3>Drawing tools</h3>
+          <p>Draw freely or use pre-made shapes to build tactile images.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-screens">
+    <div class="wrap">
+      <h2 id="h-screens">Main Screens</h2>
+      <p class="placeholder">Screenshots are being prepared and will be added here.</p>
+      <!-- Use the same alt text as README.md. Order alternates left/right automatically.
+      <ol class="screens">
+        <li>
+          <img src="images/01-home.png" width="720" alt="Describe what the screen shows in a full sentence.">
+          <div>
+            <h3>1. Screen name</h3>
+            <p>Short description of the screen (1–3 lines).</p>
+          </div>
+        </li>
+      </ol>
+      -->
+    </div>
+  </section>
+
+  <section aria-labelledby="h-install">
+    <div class="wrap grid2">
+      <div>
+        <h2 id="h-install">Installation</h2>
+        <ol class="steps">
+          <li>Open the downloaded <code>.dmg</code> file.</li>
+          <li>Drag the app (<span lang="ko">닷앱스</span>) into the <strong>Applications</strong> folder.</li>
+          <li>Launch the app from <strong>Applications</strong>.</li>
+          <li>Connect your DotPad via USB or Bluetooth.</li>
+        </ol>
+      </div>
+      <div>
+        <h2 id="h-req">System Requirements</h2>
+        <table aria-labelledby="h-req">
+          <tbody>
+            <tr><th scope="row">OS</th><td>macOS 14.0 (Sonoma) or later</td></tr>
+            <tr><th scope="row">CPU</th><td>Apple Silicon or Intel (Universal)</td></tr>
+            <tr><th scope="row">Device</th><td>DotPad</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-notes">
+    <div class="wrap">
+      <h2 id="h-notes">Release Notes</h2>
+      <div id="notes">
+        <p><a href="https://github.com/dotincorp/dotpad-application/blob/main/dot-canvas/macos/releases.json">View release notes on GitHub</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="btn js-dl" href="https://github.com/dotincorp/dotpad-application/raw/main/dot-canvas/macos/download/DotApps-0.0.2-macOS.dmg"
+       aria-label="Download Dot Canvas for macOS, DMG">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a1 1 0 0 1 1 1v9.59l3.3-3.3a1 1 0 1 1 1.4 1.42l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.42l3.3 3.3V4a1 1 0 0 1 1-1zM5 19a1 1 0 0 0 0 2h14a1 1 0 1 0 0-2H5z"/></svg>
+      Download for macOS
+    </a>
+    <p>© Dot Incorporation</p>
+    <p><a href="https://www.dotincorp.com">dotincorp.com</a> · <a href="https://github.com/dotincorp/dotpad-application/issues">Contact / Issues</a></p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // Version, size, URL and release notes come from releases.json so this page always matches README.
+  // If loading fails, the default href still downloads the file; only the version text stays hidden.
+  var SRC = 'https://raw.githubusercontent.com/dotincorp/dotpad-application/main/dot-canvas/macos/releases.json';
+
+  var isMac = /Mac/i.test((navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '')
+           && !/iPhone|iPad|iPod/i.test(navigator.userAgent) && !(navigator.maxTouchPoints > 1);
+  if (!isMac) document.getElementById('notice').hidden = false;
+
+  function el(tag, text, cls) {
+    var e = document.createElement(tag);
+    if (text != null) e.textContent = text;
+    if (cls) e.className = cls;
+    return e;
+  }
+  function vlabel(v) { return /^v/i.test(v) ? v : 'v' + v; }
+
+  fetch(SRC, { cache: 'no-cache' })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (data) {
+      var p = data.product || {};
+      if (!p.version || !p.downloadUrl) return;
+
+      var v = vlabel(p.version);
+      var label = 'Download Dot Canvas for macOS, ' + v + ', DMG' + (p.fileSize ? ', ' + p.fileSize : '');
+      document.querySelectorAll('.js-dl').forEach(function (a) {
+        a.href = p.downloadUrl;
+        a.setAttribute('aria-label', label);
+      });
+
+      var meta = document.getElementById('meta');
+      meta.textContent = [v, 'DMG' + (p.fileSize ? ' ' + p.fileSize : ''), 'macOS 14+', 'Apple Silicon / Intel'].join(' · ');
+      meta.hidden = false;
+
+      var rel = (data.releases || []).filter(function (r) { return r.version; });
+      if (!rel.length) return;
+      var box = document.getElementById('notes');
+      box.textContent = '';
+      rel.forEach(function (r) {
+        var art = el('article', null, 'release');
+        var h = el('h3', vlabel(r.version));
+        if (r.date) { var t = el('time', r.date); t.dateTime = r.date; h.appendChild(t); }
+        art.appendChild(h);
+        var ul = el('ul');
+        (r.details || []).forEach(function (d) {
+          var li = el('li');
+          if (d.type) li.appendChild(el('span', d.type, 'tag'));
+          li.appendChild(document.createTextNode((d.text && (d.text.en || d.text.ko)) || ''));
+          ul.appendChild(li);
+        });
+        art.appendChild(ul);
+        box.appendChild(art);
+      });
+    })
+    .catch(function () { /* keep defaults */ });
+})();
+</script>
+</body>
+</html>
