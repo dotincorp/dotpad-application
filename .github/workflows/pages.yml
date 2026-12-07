@@ -1,4 +1,8 @@
-name: Deploy Dot Canvas macOS page
+name: Deploy GitHub Pages
+
+# One workflow publishes every product page. A Pages deploy replaces the whole site,
+# so separate per-product workflows would overwrite each other's pages.
+# To add a product page, extend both `paths` and the folder list in "Build site".
 
 on:
   push:
@@ -6,7 +10,9 @@ on:
     paths:
       - 'dot-canvas/macos/index.html'
       - 'dot-canvas/macos/images/**'
-      - '.github/workflows/pages-dot-canvas-macos.yml'
+      - 'dot-middleware/macos/index.html'
+      - 'dot-middleware/macos/images/**'
+      - '.github/workflows/pages.yml'
   workflow_dispatch:
 
 permissions:
@@ -29,9 +35,11 @@ jobs:
 
       - name: Build site
         run: |
-          mkdir -p _site/dot-canvas/macos
-          cp dot-canvas/macos/index.html _site/dot-canvas/macos/
-          cp -r dot-canvas/macos/images _site/dot-canvas/macos/
+          for p in dot-canvas/macos dot-middleware/macos; do
+            mkdir -p "_site/$p"
+            cp "$p/index.html" "_site/$p/"
+            cp -r "$p/images" "_site/$p/"
+          done
           touch _site/.nojekyll
 
       - uses: actions/configure-pages@v5

@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dot Middleware for macOS — Download</title>
+<meta name="description" content="Dot Middleware for macOS is a connector app that prints tactile graphics from web pages and apps to a DotPad connected via Bluetooth.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Dot Middleware for macOS">
+<meta property="og:description" content="Print tactile graphics from web pages and apps to DotPad over Bluetooth.">
+<meta property="og:url" content="https://dotincorp.github.io/dotpad-application/dot-middleware/macos/">
+<meta property="og:image" content="https://dotincorp.github.io/dotpad-application/dot-middleware/macos/images/middleware.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="images/app-icon.png">
+<link rel="apple-touch-icon" href="images/app-icon.png">
+<style>
+  :root {
+    --bg: #ffffff;
+    --bg-soft: #f5f5f7;
+    --fg: #1d1d1f;
+    --fg-muted: #555559;
+    --border: #d2d2d7;
+    --accent: #6a4fb3;
+    --btn-bg: #000000;
+    --btn-fg: #ffffff;
+    --focus: #0b63ce;
+    --radius: 14px;
+    --max: 1040px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #111113;
+      --bg-soft: #1c1c1f;
+      --fg: #f5f5f7;
+      --fg-muted: #b4b4ba;
+      --border: #3a3a3f;
+      --accent: #b49cff;
+      --btn-bg: #ffffff;
+      --btn-fg: #000000;
+      --focus: #6fb1ff;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", Roboto, sans-serif;
+  }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 6px; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+  .skip {
+    position: absolute; left: 12px; top: -48px; padding: 8px 14px;
+    background: var(--btn-bg); color: var(--btn-fg); border-radius: 8px; z-index: 10;
+  }
+  .skip:focus { top: 12px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+  /* Header */
+  header { border-bottom: 1px solid var(--border); }
+  .bar { display: flex; align-items: center; gap: 12px; height: 60px; }
+  .bar img { width: 32px; height: 32px; }
+  .bar .name { font-weight: 600; }
+  .bar .gh { margin-left: auto; font-size: 15px; color: var(--fg-muted); text-decoration: none; }
+  .bar .gh:hover { color: var(--fg); text-decoration: underline; }
+
+  /* Hero */
+  .hero { text-align: center; padding: 72px 0 56px; }
+  .hero img { width: 112px; height: 112px; }
+  h1 { font-size: clamp(32px, 6vw, 52px); line-height: 1.15; margin: 16px 0 12px; letter-spacing: -0.02em; }
+  .lead { font-size: clamp(18px, 2.4vw, 21px); color: var(--fg-muted); max-width: 680px; margin: 0 auto 32px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 14px 28px; border-radius: 999px;
+    background: var(--btn-bg); color: var(--btn-fg);
+    font-size: 18px; font-weight: 600; text-decoration: none;
+  }
+  .btn:hover { opacity: .85; }
+  .btn svg { width: 20px; height: 20px; fill: currentColor; }
+  .meta { margin: 14px 0 0; font-size: 15px; color: var(--fg-muted); }
+  .notice { margin: 8px 0 0; font-size: 15px; color: var(--fg-muted); }
+  .appname { margin: 20px auto 0; font-size: 15px; color: var(--fg-muted); }
+
+  /* Sections */
+  section { padding: 56px 0; border-top: 1px solid var(--border); }
+  h2 { font-size: 28px; margin: 0 0 28px; letter-spacing: -0.01em; }
+  h3 { font-size: 19px; margin: 0 0 6px; }
+
+  .features { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; list-style: none; padding: 0; margin: 0; }
+  .features li { background: var(--bg-soft); border-radius: var(--radius); padding: 24px; }
+  .features svg { width: 32px; height: 32px; stroke: var(--accent); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; margin-bottom: 10px; }
+  .features p { margin: 0; color: var(--fg-muted); }
+
+  .screens { list-style: none; padding: 0; margin: 0; }
+  .screens li { display: grid; grid-template-columns: 3fr 2fr; gap: 32px; align-items: center; margin-bottom: 48px; }
+  .screens li:last-child { margin-bottom: 0; }
+  .screens li.text-only { grid-template-columns: 1fr; }
+  .screens li:nth-child(even) img { order: 2; }
+  .screens img { width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--border); }
+  .screens p { margin: 0; color: var(--fg-muted); }
+
+  code { font: 15px ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--bg-soft); padding: 2px 6px; border-radius: 6px; }
+
+  table { border-collapse: collapse; width: 100%; max-width: 640px; }
+  th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--border); }
+  th { width: 34%; font-weight: 600; }
+
+  .release { margin-bottom: 24px; }
+  .release h3 { display: flex; gap: 12px; align-items: baseline; }
+  .release time { font-size: 15px; font-weight: 400; color: var(--fg-muted); }
+  .release ul { margin: 6px 0 0; padding-left: 1.2em; }
+  .tag { display: inline-block; font-size: 12px; font-weight: 700; padding: 1px 8px; border-radius: 6px; border: 1px solid var(--border); margin-right: 8px; }
+
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+
+  /* Footer */
+  footer { border-top: 1px solid var(--border); padding: 48px 0; text-align: center; color: var(--fg-muted); font-size: 15px; }
+  footer .btn { margin-bottom: 24px; }
+  footer p { margin: 6px 0; }
+
+  @media (max-width: 720px) {
+    .features, .grid2 { grid-template-columns: 1fr; }
+    .screens li { grid-template-columns: 1fr; gap: 16px; }
+    .screens li:nth-child(even) img { order: 0; }
+    .hero { padding: 48px 0 40px; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header>
+  <div class="wrap bar">
+    <img src="images/app-icon.png" alt="" width="32" height="32">
+    <span class="name">Dot Middleware for macOS</span>
+    <a class="gh" href="https://github.com/dotincorp/dotpad-application/tree/main/dot-middleware/macos">GitHub</a>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap hero">
+    <img src="images/app-icon.png" alt="Dot Middleware app icon" width="112" height="112">
+    <h1>Dot Middleware for macOS</h1>
+    <p class="lead">A connector app that prints tactile graphics from web pages and apps to a DotPad connected via Bluetooth. You need it to print to DotPad from services such as Dot Canvas Web.</p>
+
+    <a class="btn js-dl" href="https://github.com/dotincorp/dotpad-application/raw/main/dot-middleware/macos/download/dot-middleware-0.0.2-beta.dmg"
+       aria-label="Download Dot Middleware for macOS, v0.0.2-beta, DMG, 40 MB">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a1 1 0 0 1 1 1v9.59l3.3-3.3a1 1 0 1 1 1.4 1.42l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.42l3.3 3.3V4a1 1 0 0 1 1-1zM5 19a1 1 0 0 0 0 2h14a1 1 0 1 0 0-2H5z"/></svg>
+      Download for macOS
+    </a>
+    <p class="meta" id="meta" hidden></p>
+    <p class="notice" id="notice" hidden>Dot Middleware for macOS runs on Mac only. You can download the file here and open it on a Mac.</p>
+    <p class="appname">After installation, the app appears as <strong>DotPadConnect</strong> in your Applications folder. The app window is titled “Dot Middleware”.</p>
+  </div>
+
+  <section aria-labelledby="h-features">
+    <div class="wrap">
+      <h2 id="h-features">Key Features</h2>
+      <ul class="features">
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+          <h3>Find and add DotPads</h3>
+          <p>Scan for nearby DotPads over Bluetooth, with signal strength shown for each device.</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10-5 5V2l5 5L7 17"/></svg>
+          <h3>Manage multiple devices</h3>
+          <p>Connect, disconnect, or remove all added DotPads at once.</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg>
+          <h3>Local print API</h3>
+          <p>Web pages and apps send 300-cell tactile graphics to <code>127.0.0.1:8291</code>, and the app prints them on DotPad.</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="6" r="1.5"/><circle cx="7" cy="12" r="1.5"/><circle cx="7" cy="18" r="1.5"/><circle cx="17" cy="6" r="1.5"/><circle cx="17" cy="12" r="1.5"/><circle cx="17" cy="18" r="1.5"/></svg>
+          <h3>Works with Dot Canvas Web</h3>
+          <p>Runs in the background so services such as Dot Canvas Web can print to DotPad.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-use">
+    <div class="wrap">
+      <h2 id="h-use">How to Use</h2>
+      <!-- Keep step text and alt text the same as README.md. Order alternates left/right automatically. -->
+      <ol class="screens">
+        <li class="text-only">
+          <div>
+            <h3>1. Launch the app</h3>
+            <p>Open <strong>DotPadConnect</strong> from the Applications folder. Keep it running while you print to DotPad.</p>
+          </div>
+        </li>
+        <li>
+          <img src="images/middleware.png" width="600" height="353" alt="The Dot Middleware tab of the DotApps window, showing the Manage Devices page with an empty device list and the Disconnect all, Connect all, and Register Device buttons.">
+          <div>
+            <h3>2. Add Dot Pad</h3>
+            <p>Turn on your DotPad, click <strong>Add Dot Pad</strong>, and click <strong>Add</strong> next to your device. Devices are listed with their signal strength (RSSI); a value closer to 0 means a stronger signal.</p>
+          </div>
+        </li>
+        <li class="text-only">
+          <div>
+            <h3>3. Connect</h3>
+            <p>Click <strong>Connect all</strong> to connect the added DotPads. Use <strong>Disconnect all</strong> to disconnect them and <strong>Delete all</strong> to remove them from the list.</p>
+          </div>
+        </li>
+        <li>
+          <img src="images/dotpad.jpg" width="600" height="347" alt="A DotPad displaying a tactile graphic printed through Dot Middleware.">
+          <div>
+            <h3>4. Print</h3>
+            <p>Print from a service such as Dot Canvas Web. The tactile graphic appears on the connected DotPad.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-req">
+    <div class="wrap grid2">
+      <div>
+        <h2 id="h-req">System Requirements</h2>
+        <table aria-labelledby="h-req">
+          <tbody>
+            <tr><th scope="row">OS</th><td>macOS 10.14 (Mojave) or later</td></tr>
+            <tr><th scope="row">CPU</th><td>Apple Silicon or Intel (Universal)</td></tr>
+            <tr><th scope="row">Connection</th><td>Bluetooth</td></tr>
+            <tr><th scope="row">Device</th><td>DotPad</td></tr>
+            <tr><th scope="row">Network</th><td>Local port 8291 must be available</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <h2 id="h-notes">Release Notes</h2>
+        <div id="notes">
+          <p><a href="https://github.com/dotincorp/dotpad-application/blob/main/dot-middleware/macos/releases.json">View release notes on GitHub</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="btn js-dl" href="https://github.com/dotincorp/dotpad-application/raw/main/dot-middleware/macos/download/dot-middleware-0.0.2-beta.dmg"
+       aria-label="Download Dot Middleware for macOS, v0.0.2-beta, DMG, 40 MB">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a1 1 0 0 1 1 1v9.59l3.3-3.3a1 1 0 1 1 1.4 1.42l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.42l3.3 3.3V4a1 1 0 0 1 1-1zM5 19a1 1 0 0 0 0 2h14a1 1 0 1 0 0-2H5z"/></svg>
+      Download for macOS
+    </a>
+    <p>© Dot Incorporation</p>
+    <p><a href="https://www.dotincorp.com">dotincorp.com</a> · <a href="https://github.com/dotincorp/dotpad-application/issues">Contact / Issues</a> · <a href="../../dot-canvas/macos/">Dot Canvas for macOS</a></p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // Version, size, URL and release notes come from releases.json so this page always matches README.
+  // If loading fails, the default href still downloads the file; only the version text stays hidden.
+  var SRC = 'https://raw.githubusercontent.com/dotincorp/dotpad-application/main/dot-middleware/macos/releases.json';
+
+  var isMac = /Mac/i.test((navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '')
+           && !/iPhone|iPad|iPod/i.test(navigator.userAgent) && !(navigator.maxTouchPoints > 1);
+  if (!isMac) document.getElementById('notice').hidden = false;
+
+  function el(tag, text, cls) {
+    var e = document.createElement(tag);
+    if (text != null) e.textContent = text;
+    if (cls) e.className = cls;
+    return e;
+  }
+  function vlabel(v) { return /^v/i.test(v) ? v : 'v' + v; }
+
+  fetch(SRC, { cache: 'no-cache' })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (data) {
+      var p = data.product || {};
+      if (!p.version || !p.downloadUrl) return;
+
+      var v = vlabel(p.version);
+      var label = 'Download Dot Middleware for macOS, ' + v + ', DMG' + (p.fileSize ? ', ' + p.fileSize : '');
+      document.querySelectorAll('.js-dl').forEach(function (a) {
+        a.href = p.downloadUrl;
+        a.setAttribute('aria-label', label);
+      });
+
+      var meta = document.getElementById('meta');
+      meta.textContent = [v, 'DMG' + (p.fileSize ? ' ' + p.fileSize : ''), 'macOS 10.14+', 'Apple Silicon / Intel'].join(' · ');
+      meta.hidden = false;
+
+      var rel = (data.releases || []).filter(function (r) { return r.version; });
+      if (!rel.length) return;
+      var box = document.getElementById('notes');
+      box.textContent = '';
+      rel.forEach(function (r) {
+        var art = el('article', null, 'release');
+        var h = el('h3', vlabel(r.version));
+        if (r.date) { var t = el('time', r.date); t.dateTime = r.date; h.appendChild(t); }
+        art.appendChild(h);
+        var ul = el('ul');
+        (r.details || []).forEach(function (d) {
+          var li = el('li');
+          if (d.type) li.appendChild(el('span', d.type, 'tag'));
+          li.appendChild(document.createTextNode((d.text && (d.text.en || d.text.ko)) || ''));
+          ul.appendChild(li);
+        });
+        art.appendChild(ul);
+        box.appendChild(art);
+      });
+    })
+    .catch(function () { /* keep defaults */ });
+})();
+</script>
+</body>
+</html>
